@@ -11,11 +11,31 @@ We should download additional tiles each time the pathfinding algorithm has reac
 - We should try implementing a bidirectional Dijkstra so that we download less tiles. 
 - Don't download the entire tile unless we have to. We should be able to plug in the results from our State of the Map contribution here. 
 
-## 3. Give directions
+## 3. Improve architecture
+
+Some things we want to achieve:
+
+- Better handling of profiles. How does a component know which profile to use? How does switching of profiles work? 
+- How do we export more kinds of route planners? Let's say we want to add a one-to-many planner on the road network, how do we expose it?
+- Generalized interface for prefetching, possibly based on location data.
+
+Things to do:
+
+- Create a schematic overview of all the components and how they interact.
+- Figure out why the AsyncIterators misbehave until we `wait` for them.
+- Identify a component that can do the orchestration of the other components. 
+  - Perhaps this can create an immutable Context object that other components can read. 
+  - Somehow adjust the CSA implementations to use this component for the transfers.
+- Give each entity one purpose and replace all data-only interfaces with actual classes. Move all domain-logic in there. 
+- No cyclic dependencies, get as close to a layer design as possible. Make sure each individual dependency makes sense. Passing weird arguments because some other dependency 4 layers down needs it is an indication of bad control flow. 
+
+As a side effect of all this, we should also have a good amount of documentation for internal development! This should be almost enough for people familiar with the project to know how the code base is organized. 
+
+## 4. Give directions
 
 Just returning a list of nodes to walk from/to isn't very user friendly, we should improve the output format so that we have turn-by-turn directions.
 
-## 4. Documentation
+## 5. Documentation
 
 If we want the data sets and the planner.js project to get used, we'll need to make things as accessible as possible. 
 
@@ -32,11 +52,11 @@ If we want the data sets and the planner.js project to get used, we'll need to m
 - We should give a high-level description of the code base. Which services interact with which services, which libraries we use, ... 
 - Publishing the function signatures and all the rest is arguably the least important. Once people get to this stage they can easily look at the code itself. 
 
-## 5. (Reverse) Geocoding
+## 6. (Reverse) Geocoding
 
 Being able to route between coordinates is interesting of course, but nobody will use our product if users can't query from address to address. Preferably we should also include points of interest as well, so that people can query routes to specific restaurants, office buildings, ... 
 
-## 6. Become truly multi-modal
+## 7. Become truly multi-modal
 
 We should try to avoid all hard-coded restrictions on which modes of transportation are combined. We already have vehicle profiles, we should add user profiles that describe when the user has access to that vehicle. Some examples of routes we should aim to support:
 
@@ -46,15 +66,15 @@ We should try to avoid all hard-coded restrictions on which modes of transportat
 
 We may need to predict the availability of some resources to achieve this (parking space, available bikes, ...).
 
-## 7. Find an efficient way to read Linked Open Data
+## 8. Find an efficient way to read Linked Open Data
 
 The default JSON-LD parser was way too slow to actually use, so we're just interpreting it as JSON now. This means there are too many string constants in the code now, which might backfire at some point. We should look into either other JSON-LD librariers (the streaming parser) or different formats (turtle maybe).
 
-## 8. More data
+## 9. More data
 
 We could add more defining features to planner.js if we add more datasets. Things that come to mind: air quality, elevation, road safety and points of interest. 
 
-## 9. Branch out
+## 10. Branch out
 
 Quoting [Bernstein and Noy](https://www.merlin.uzh.ch/contributionDocument/download/6915):
 
