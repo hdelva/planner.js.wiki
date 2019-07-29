@@ -4,9 +4,9 @@ We have an implementation of earliest arrival CSA that uses published precompute
 
 ## 2. Dynamically download routable tiles
 
-The current implementation download all the tiles in the bounding box that spans the begin and end location. This can lead to suboptimal results. Brussels-Ypres for example are roughly on the same latitude, so that a thin long strip of tiles is downloaded. This strip does not contain the area around Ghent, which is (probably) the fastest route. We can download additional tiles each time the pathfinding algorithm has reached a tile's boundary node.
+The current implementation download all the tiles in the bounding box that spans the begin and end location. This can lead to suboptimal results. Brussels-Ypres for example are roughly on the same latitude, so that a thin long strip of tiles is downloaded. This strip does not contain the area around Ghent, which is (probably) the fastest route. 
 
-Related to this:
+We should download additional tiles each time the pathfinding algorithm has reached a tile's boundary node. Related to this:
 
 - We should try implementing a bidirectional Dijkstra so that we download less tiles. 
 - Don't download the entire tile unless we have to. We should be able to plug in the results from our State of the Map contribution here. 
