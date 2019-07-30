@@ -2,6 +2,10 @@
 
 We have an implementation of earliest arrival CSA that uses published precomputed footpaths as described in http://hdelva.be/articles/decentralized-footpaths/ to achieve unrestricted walking. The profile algorithm needs to be updated to properly use these footpaths as well. The main difference is that two stops are no longer necessarily directly connected - but footpaths can be chained together to estimate the walking distance between any pair of stops. This chaining together part is what's still missing from the CSA profile implementation. 
 
+### 1.1 Find pareto criteria
+
+The paper only consider travel time and legs in a journey, but we can probably do more. I think Google Maps for example  considers walking time and travel times. Perhaps we could also think about connection frequencies, connection reliability, ... 
+
 ## 2. Dynamically download routable tiles
 
 The current implementation download all the tiles in the bounding box that spans the begin and end location. This can lead to suboptimal results. Brussels-Ypres for example are roughly on the same latitude, so that a thin long strip of tiles is downloaded. This strip does not contain the area around Ghent, which is (probably) the fastest route. 
@@ -52,11 +56,15 @@ If we want the data sets and the planner.js project to get used, we'll need to m
 - We should give a high-level description of the code base. Which services interact with which services, which libraries we use, ... 
 - Publishing the function signatures and all the rest is arguably the least important. Once people get to this stage they can easily look at the code itself. 
 
-## 6. (Reverse) Geocoding
+## 6. Turn restrictions
+
+Very important for obvious reasons, but not trivial to implement. The standard approaches require too much memory, so we'll need to get creative.
+
+## 7. (Reverse) Geocoding
 
 Being able to route between coordinates is interesting of course, but nobody will use our product if users can't query from address to address. Preferably we should also include points of interest as well, so that people can query routes to specific restaurants, office buildings, ... 
 
-## 7. Become truly multi-modal
+## 8. Become truly multi-modal
 
 We should try to avoid all hard-coded restrictions on which modes of transportation are combined. We already have vehicle profiles, we should add user profiles that describe when the user has access to that vehicle. Some examples of routes we should aim to support:
 
@@ -66,15 +74,15 @@ We should try to avoid all hard-coded restrictions on which modes of transportat
 
 We may need to predict the availability of some resources to achieve this (parking space, available bikes, ...).
 
-## 8. Find an efficient way to read Linked Open Data
+## 9. Find an efficient way to read Linked Open Data
 
 The default JSON-LD parser was way too slow to actually use, so we're just interpreting it as JSON now. This means there are too many string constants in the code now, which might backfire at some point. We should look into either other JSON-LD librariers (the streaming parser) or different formats (turtle maybe).
 
-## 9. More data
+## 10. More data
 
 We could add more defining features to planner.js if we add more datasets. Things that come to mind: air quality, elevation, road safety and points of interest. 
 
-## 10. Branch out
+## 11. Branch out
 
 Quoting [Bernstein and Noy](https://www.merlin.uzh.ch/contributionDocument/download/6915):
 
