@@ -95,6 +95,7 @@ Some things that come to mind:
   - Government services that do public planning might also be interested, could we help them find areas that are hard to read by some people? 
 - Tourism: Even with the perfect planner.js implementation, we probably won't match their quality of service because of all the data the likes of Google are sitting on. But there's still an untapped market of lost tourists. It would be really cool if we could create route planners that can answer things like "which museums are within 20 minutes of this place"; basically helping tourists plan their itineraries. 
   - The Italian government is publishing data about their cultural heritage as linked data (http://wit.istc.cnr.it/arco/index.php?lang=en), which might be interesting for us. 
+  - Find a points of interest dataset. Do we at Ghent University or elsewhere in imec have a digital humanities department that could use planner.js to disseminate their work?
 - Make it accessible: We shouldn't just target developers. Lots of non-technical people seem interested in what it can do, so we should indulge them. 
   - The two open summer of code projects look great, maybe we can share them with the world? 
   - Can we create cool visualizations on top of our data? If we can cook something up with https://observablehq.com/ and share it with communities such as https://www.reddit.com/r/dataisbeautiful/ we might raise some awareness.
