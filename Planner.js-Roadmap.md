@@ -63,11 +63,15 @@ If we want the data sets and the planner.js project to get used, we'll need to m
 
 Very important for obvious reasons, but not trivial to implement. The standard approaches require too much memory, so we'll need to get creative.
 
-## 7. (Reverse) Geocoding
+## 7. Make the bundle smaller
+
+It is over 460 kb right now, we need to do better. https://timkadlec.com/remembers/2019-01-09-the-ethics-of-performance/
+
+## 8. (Reverse) Geocoding
 
 Being able to route between coordinates is interesting of course, but nobody will use our product if users can't query from address to address. Preferably we should also include points of interest as well, so that people can query routes to specific restaurants, office buildings, ... 
 
-## 8. Become truly multi-modal
+## 9. Become truly multi-modal
 
 We should try to avoid all hard-coded restrictions on which modes of transportation are combined. We already have vehicle profiles, we should add user profiles that describe when the user has access to that vehicle. Some examples of routes we should aim to support:
 
@@ -77,15 +81,15 @@ We should try to avoid all hard-coded restrictions on which modes of transportat
 
 We may need to predict the availability of some resources to achieve this (parking space, available bikes, ...).
 
-## 9. Find an efficient way to read Linked Open Data
+## 10. Find an efficient way to read Linked Open Data
 
 The default JSON-LD parser was way too slow to actually use, so we're just interpreting it as JSON now. This means there are too many string constants in the code now, which might backfire at some point. We should look into either other JSON-LD librariers (the streaming parser) or different formats (turtle maybe).
 
-## 10. More data
+## 11. More data
 
 We could add more defining features to planner.js if we add more datasets. Things that come to mind: air quality, elevation, road safety and points of interest. 
 
-## 11. Branch out
+## 12. Branch out
 
 Quoting [Bernstein and Noy](https://www.merlin.uzh.ch/contributionDocument/download/6915):
 
