@@ -22,6 +22,7 @@ Some things we want to achieve:
 - Better handling of profiles. How does a component know which profile to use? How does switching of profiles work? 
 - How do we export more kinds of route planners? Let's say we want to add a one-to-many planner on the road network, how do we expose it?
 - Generalized interface for prefetching, possibly based on location data.
+- Inject a pareto criterion function?
 
 Things to do:
 
