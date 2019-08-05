@@ -39,6 +39,8 @@ As a side effect of all this, we should also have a good amount of documentation
 
 Just returning a list of nodes to walk from/to isn't very user friendly, we should improve the output format so that we have turn-by-turn directions.
 
+### 4.1 Fill in the footpaths
+
 ## 5. Documentation
 
 If we want the data sets and the planner.js project to get used, we'll need to make things as accessible as possible. 
